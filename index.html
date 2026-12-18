@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Card Agreements Database</title>
+<script>
+  /* Dark unless the visitor chose light; set before the page paints. */
+  (function () { var t = null; try { t = localStorage.getItem("cadb-theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css?v=20261215">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#/"><span class="brand-kicker">CADB</span><span class="brand-name">Card Agreements Database</span></a>
+    <p class="brand-tag">U.S. credit card agreements filed with the CFPB, read in full</p>
+    <button id="theme" class="theme" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Light</span></button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#/" data-nav="home">Overview</a>
+    <a href="#/products" data-nav="products">Products</a>
+    <a href="#/banks" data-nav="banks">Banks</a>
+    <a href="#/agreements" data-nav="agreements">Agreements</a>
+    <a href="#/minpay" data-nav="minpay">Minimum payments</a>
+    <a href="#/market" data-nav="market">Terms over time</a>
+    <a href="#/data" data-nav="data">Data &amp; documentation</a>
+  </nav>
+</header>
+<main id="app"><p class="muted">Loading the database…</p></main>
+<footer>
+  <span id="buildline"></span>
+  <span>Source: CFPB Credit Card Agreements Database. Preview, not for citation.</span>
+</footer>
+<script src="data/index.js?v=20261218"></script>
+<script src="data/products.js?v=20261216"></script>
+<script src="data/market.js?v=20261218"></script>
+<script src="data/codebook.js?v=20261216"></script>
+<script src="data/minpay.js?v=20261216"></script>
+<script src="app.js?v=20261216"></script>
+<script>
+  /* Light/dark switch: remembers the choice; charts follow through CSS variables. */
+  (function () {
+    var b = document.getElementById("theme"), root = document.documentElement;
+    function sync() {
+      var dark = root.getAttribute("data-theme") !== "light";
+      b.querySelector(".theme-label").textContent = dark ? "Light" : "Dark";
+      b.setAttribute("aria-pressed", dark ? "false" : "true");
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    b.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("cadb-theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
