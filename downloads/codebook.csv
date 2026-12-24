@@ -1,0 +1,175 @@
+column,type,filled,description
+agreement_id,text,35795,Stable id of the distinct agreement text (cca- plus 12 characters of its content hash).
+bank,text,35795,The bank's name exactly as filed in the CFPB file the text was extracted from.
+issuer,text,35795,The issuing bank as it was named when the agreement was filed. Spellings and short forms of one name are merged; renames and mergers are not (see lineage_name).
+issuer_id,text,35795,Stable id of the issuer name.
+lineage_name,text,35795,"The institution this bank is, or later became, following renames, mergers, acquisitions and card-portfolio sales (Discover Bank and Capital One Bank (USA) have lineage Capital One, N.A.). Use it to follow one institution over time."
+lineage_id,text,35795,Stable id of the lineage.
+parent_name,text,35795,"The bank's parent company or group (Bread Financial for Comenity Bank and Comenity Capital Bank); for a stand-alone institution, the institution itself."
+parent_id,text,35795,Stable id of the parent.
+entity_type,text,35795,"Kind of issuer: bank, credit_union, thrift, finance_company, retailer or other."
+issuer_link_type,text,4398,"How this issuer name joins its lineage: rename, merger, acquisition, portfolio_sale or charter_conversion. Empty when the name is the lineage's own."
+issuer_link_year,text,4376,"Year of that rename, merger or sale (from public sources; see pipeline/issuer_map/issues.md)."
+filed_as,text,1242,short_name or holding_company_name when the CFPB filing used a short form or the parent company's name instead of the bank's (column bank keeps the filed form).
+programme_brand,text,1375,"For cards a partner bank issues for a fintech or store programme (WebBank, Celtic Bank, The Bank of Missouri and others): the programme's brand, read from the product names."
+products,text,33651,"Card or product names the agreement covers, separated by ' | '."
+n_products,number,34004,Number of product names.
+product_name_source,text,34004,"Where the product names come from: printed (in the agreement text), document_title (taken from a file name or title), not_named (the agreement names no product), or mixed."
+card_segment,text,35340,"Card type: general_purpose, cobrand, private_label, secured, charge, business, other."
+first_quarter,text,35795,First quarter this text appears in the CFPB database (2013_Q1 at the earliest).
+last_quarter,text,35795,Last quarter this text appears (2026_Q2 at the latest).
+n_quarters,number,35795,Number of quarters in which this text was filed.
+model,text,35795,Model that produced the record.
+effort,text,35795,Reasoning effort the model ran at ('default' = no level was set).
+processed_date,text,35795,Date the record was produced.
+prompt_version,text,35795,Extraction prompt version (pipeline/extraction/prompt/).
+schema_version,text,35794,Schema the reply was written under. 1.1 adds seven fields to 1.0.
+confidence,text,35792,"The model's own confidence in the record: high, medium or low."
+parsed,true/false,35795,False if the reply was not valid JSON; such rows carry no values.
+card_segment_status,text,35794,"Status of card_segment: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_purchase_status,text,35794,"Status of apr_purchase: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_purchase_kind,text,30808,Standard purchase APR for new accounts (percent): kind.
+apr_purchase_min,number,29046,Standard purchase APR for new accounts (percent): min.
+apr_purchase_max,number,29020,Standard purchase APR for new accounts (percent): max.
+apr_purchase_discrete,text,3120,Standard purchase APR for new accounts (percent): discrete.
+apr_purchase_index,text,31122,Standard purchase APR for new accounts (percent): index.
+apr_purchase_margin_min,number,21737,Standard purchase APR for new accounts (percent): margin min.
+apr_purchase_margin_max,number,21717,Standard purchase APR for new accounts (percent): margin max.
+apr_intro_purchase_status,text,35794,"Status of apr_intro_purchase: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_intro_purchase_rate,number,5273,Introductory purchase APR and its length: rate.
+apr_intro_purchase_months,number,5115,Introductory purchase APR and its length: months.
+apr_balance_transfer_status,text,35794,"Status of apr_balance_transfer: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_balance_transfer_min,number,18678,Balance transfer APR: min.
+apr_balance_transfer_max,number,18674,Balance transfer APR: max.
+apr_balance_transfer_index,text,20938,Balance transfer APR: index.
+apr_balance_transfer_margin_min,number,14483,Balance transfer APR: margin min.
+apr_balance_transfer_margin_max,number,14468,Balance transfer APR: margin max.
+apr_cash_advance_status,text,35794,"Status of apr_cash_advance: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_cash_advance_min,number,23350,Cash advance APR: min.
+apr_cash_advance_max,number,23351,Cash advance APR: max.
+apr_cash_advance_index,text,25203,Cash advance APR: index.
+apr_cash_advance_margin_min,number,16551,Cash advance APR: margin min.
+apr_cash_advance_margin_max,number,16573,Cash advance APR: margin max.
+apr_penalty_status,text,35794,"Status of apr_penalty: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_penalty_max,number,7693,Penalty APR and what triggers it: max.
+apr_penalty_margin,number,5374,Penalty APR and what triggers it: margin.
+apr_penalty_none,text,14277,Penalty APR and what triggers it: none.
+apr_penalty_triggers,text,14245,Penalty APR and what triggers it: triggers.
+apr_cap_status,text,35794,"Status of apr_cap: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+apr_cap,number,8297,Cap on variable APRs (percent).
+annual_fee_status,text,35794,"Status of annual_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+annual_fee_first_year,number,25759,Annual fee (dollars): first year.
+annual_fee_after,number,25863,Annual fee (dollars): after.
+annual_fee_min,number,7257,Annual fee (dollars): min.
+annual_fee_max,number,7400,Annual fee (dollars): max.
+annual_fee_billed,text,19445,Annual fee (dollars): billed.
+monthly_fee_status,text,35794,"Status of monthly_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+monthly_fee,number,2095,Monthly maintenance or participation fee (dollars).
+other_account_fee_status,text,35792,"Status of other_account_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+other_account_fee,text,24940,"Other account fees, as a JSON list of name and amount."
+late_fee_status,text,35794,"Status of late_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+late_fee_first,number,20178,Late fee (dollars): first.
+late_fee_repeat,number,20159,Late fee (dollars): repeat.
+late_fee_max_stated,number,30635,Late fee (dollars): max stated.
+late_fee_capped_at_min_payment,text,33604,Late fee (dollars): capped at min payment.
+returned_payment_fee_status,text,35794,"Status of returned_payment_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+returned_payment_fee_first,number,19022,Returned payment fee (dollars): first.
+returned_payment_fee_repeat,number,19001,Returned payment fee (dollars): repeat.
+returned_payment_fee_max_stated,number,26216,Returned payment fee (dollars): max stated.
+returned_payment_fee_capped_at_min_payment,text,29911,Returned payment fee (dollars): capped at min payment.
+overlimit_fee_status,text,35794,"Status of overlimit_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+overlimit_fee,number,9960,Over-limit fee (dollars).
+cash_advance_fee_status,text,35794,"Status of cash_advance_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+cash_advance_fee_pct,number,24415,Cash advance fee: pct.
+cash_advance_fee_min_dollar,number,22830,Cash advance fee: min dollar.
+balance_transfer_fee_status,text,35794,"Status of balance_transfer_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+balance_transfer_fee_pct,number,19274,Balance transfer fee: pct.
+balance_transfer_fee_min_dollar,number,16437,Balance transfer fee: min dollar.
+foreign_transaction_fee_status,text,35794,"Status of foreign_transaction_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+foreign_transaction_fee_pct,number,26516,Foreign transaction fee: pct.
+grace_period_status,text,35794,"Status of grace_period: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+grace_period_offered_on_purchases,text,34506,Grace period on purchases: offered on purchases.
+grace_period_due_days_after_close,number,31349,Grace period on purchases: due days after close.
+grace_period_restore_cycles,number,33681,Grace period on purchases: restore cycles.
+min_interest_charge_status,text,35794,"Status of min_interest_charge: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+min_interest_charge,number,23852,Minimum interest charge (dollars).
+balance_method_status,text,35794,"Status of balance_method: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+balance_method_method,text,34709,How the balance subject to interest is computed: method.
+balance_method_compounding,text,34713,How the balance subject to interest is computed: compounding.
+balance_method_dpr_basis,number,17036,How the balance subject to interest is computed: dpr basis.
+credit_limit_stated_status,text,35794,"Status of credit_limit_stated: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+credit_limit_stated_min,number,2121,"Credit limit, where the agreement states amounts: min."
+credit_limit_stated_max,number,1672,"Credit limit, where the agreement states amounts: max."
+security_deposit_status,text,35794,"Status of security_deposit: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+security_deposit_min,number,561,"Security deposit, where the agreement states amounts: min."
+security_deposit_max,number,323,"Security deposit, where the agreement states amounts: max."
+min_payment_status,text,35794,"Status of min_payment: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+min_payment_form,text,29872,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: form.
+min_payment_floor,number,27424,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: floor.
+min_payment_floor_if_delinquent,number,1565,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: floor if delinquent.
+min_payment_theta,number,27656,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: theta.
+min_payment_theta_lo,number,3597,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: theta lo.
+min_payment_interest_branch_dollars,number,843,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: interest branch dollars.
+min_payment_pct_base,text,27846,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: pct base.
+min_payment_interest_position,text,27980,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: interest position.
+min_payment_fees_in_min,text,28001,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: fees in min.
+min_payment_fees_position,text,27994,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: fees position.
+min_payment_past_due_added,text,29855,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: past due added.
+min_payment_overlimit_added,text,29859,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: overlimit added.
+min_payment_plan_payments_added,text,29853,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: plan payments added.
+min_payment_cap_at_balance,text,29895,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: cap at balance.
+min_payment_issuer_rounding,text,29891,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: issuer rounding.
+min_payment_rounding_stage,text,29891,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: rounding stage.
+min_payment_formula_text,text,27691,Minimum payment rule. theta and theta_lo are percents of the balance; floor is the dollar minimum: formula text.
+installment_plan_status,text,35794,"Status of installment_plan: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+installment_plan_offered,text,3284,Fixed-payment plans or loans on the card: offered.
+installment_plan_plans,text,3284,Fixed-payment plans or loans on the card: plans.
+promo_financing_status,text,35794,"Status of promo_financing: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+promo_financing_offered,text,6356,Promotional purchase financing such as deferred interest: offered.
+promo_financing_deferred_interest,text,6356,Promotional purchase financing such as deferred interest: deferred interest.
+promo_financing_equal_payment,text,6356,Promotional purchase financing such as deferred interest: equal payment.
+arbitration_status,text,35794,"Status of arbitration: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+arbitration_clause,text,17589,Arbitration clause: clause.
+arbitration_class_action_waiver,text,17589,Arbitration clause: class action waiver.
+arbitration_opt_out,text,17583,Arbitration clause: opt out.
+arbitration_opt_out_days,number,12909,Arbitration clause: opt out days.
+payment_allocation_status,text,35794,"Status of payment_allocation: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+payment_allocation_above_minimum,text,27536,How payments are applied across balances: above minimum.
+payment_allocation_minimum,text,27551,How payments are applied across balances: minimum.
+debt_protection_status,text,35794,"Status of debt_protection: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+debt_protection,text,7090,Optional debt protection or credit insurance product (schema 1.1).
+security_interest_status,text,35794,"Status of security_interest: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+security_interest,text,15025,What secures the account (schema 1.1).
+expedited_payment_fee_status,text,35794,"Status of expedited_payment_fee: stated, not_stated, varies (differs across the cards covered), image_only (read from a page image), or not_collected (the prompt did not ask)."
+expedited_payment_fee,number,5787,"Highest fee for an expedited or phone payment, dollars (schema 1.1)."
+installment_plan_names,text,3232,"Names of the installment plans, separated by ' | '."
+installment_plan_n,number,35791,Number of installment plans recorded.
+installment_plan_fee_pct_max,number,1855,"Highest plan fee, as a percent of the plan amount, across the plans."
+installment_plan_apr_min,number,1044,Lowest plan APR across the plans.
+installment_plan_apr_max,number,1044,Highest plan APR across the plans.
+check_formula,text,29909,"Whether the model's written minimum-payment formula agrees with its structured fields: ok, mismatch(n), unparsed, or n/a."
+check_quotes,number,35794,Number of stated fields (each must carry a quote).
+check_quotes_not_found,number,35794,Stated fields whose quote was not found word for word in the agreement text.
+check_numbers_unsupported,number,35794,Fields with a number that does not appear in their quotes.
+check_enum,number,35794,Fields with a value outside the allowed list.
+check_range,number,35794,"Fields with a value outside its plausible range (a review flag, not an error)."
+check_schema,text,3,Missing keys or a failed check.
+implausible_removed,text,10,"APR values blanked because they exceed 60 percent (misread decimals), with the removed numbers. The raw reply is in records.jsonl.gz."
+notes,text,35792,"The model's free-text notes, e.g. the values of each variant when a field varies."
+doc_language,text,35789,Language of the agreement.
+n_filing_lineages,number,35795,Number of bank lineages that filed this exact text. Above 1 mostly for blank or image-only PDFs whose empty text is identical across banks; the bank columns name the filing the text was read from.
+source_unit_id,text,35795,Pipeline id of the filing the text was extracted from (quarter:cfpb id:hash).
+cfpb_id,text,35795,"CFPB agreement id (2022 onward), or 'noid-' plus a file hash where the CFPB gave none."
+document_roles,text,35795,"Kinds of PDF in the filing: agreement, pricing, or both."
+n_documents,text,35795,Number of PDFs in the filing.
+pages,text,35795,Total pages of the filing.
+run,text,35795,Extraction run folder.
+prompt_sha1,text,35795,First 12 characters of the prompt file's SHA-1.
+list_cost_usd,number,35795,Cost of the call at API list prices.
+corrected,text,4133,"Fields whose value was corrected after extraction, with the source: judge = a neutral second-model reading of the text chose between two extractions; bread = the Bread (Comenity) minimum-payment convention, the rule for a regular purchase balance; minpay second reading / minpay judge = the December 2026 re-reading of every minimum-payment clause (see min_payment_review); lesser-of rule = a late fee of ""the lesser of $X or your minimum payment"" is recorded as $X, capped at the minimum payment."
+min_payment_review,text,35795,"How the minimum payment was checked by a second, independent reading of the clause (a stronger model, December 2026). ""two readings agree"": both give the same payments. ""corrected: second reading"" and ""corrected: judge's reading"": they differed, and a third model, reading the full text without knowing which was which, preferred the second reading or its own. ""kept: ..."": the judge preferred the first reading, or found both defensible. ""added: second reading"": the first reading had found no rule. ""recheck"" / ""not settled"": an open disagreement; the first reading is shown. ""not reread"": no rule on file and nothing in the text that looks like one."
+min_payment_review_basis,text,30396,"What the second reading read: the agreement's own text, page images (where the PDF's text cannot be decoded), or another agreement with the same minimum-payment wording (its unit id)."
+document_kind,text,1532,"For texts tagged as agreements that state no minimum-payment rule: what a second reading found them to be (pricing_sheet, agreement_silent, agreement_defers, agreement_states_rule, not_card_agreement, unreadable). Blank for all others."
+product_ids,text,34926,"Card products this agreement is a version of (see products.csv), separated by ' | '."
+product_names,text,34926,"Names of those products, in the same order."
+product_link_source,text,34926,"How the agreement was linked to its products: text, title_extends_text, title, text_network, form_code, cfpb_id or network_only (see the Data page)."

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Minimum payment rules, rates and fees read from every credit card agreement filed with the CFPB since 2011, each beside its source.">
+<title>Card Agreements Database</title>
+<script>
+  (function () { var t = null; try { t = localStorage.getItem("cadb-theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")); })();
+  window.CADB = {};
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2327408b'/%3E%3Crect x='5' y='14' width='22' height='11' fill='%23ffd52e'/%3E%3Crect x='5' y='7' width='14' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=20261224">
+</head>
+<body>
+<a class="skip" href="#app" onclick="event.preventDefault();var h=document.querySelector('#app h1');if(h)h.focus()">Skip to the page</a>
+<header class="flap">
+  <a class="name" href="#/">Card Agreements Database</a>
+  <label class="hfind"><span class="sr">Find a card or a bank</span><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Find a card or a bank"><ul id="findlist" class="hits"></ul></label>
+  <button id="theme" type="button">Dark</button>
+  <nav aria-label="Sections">
+    <a href="#/cards" data-nav="cards">Cards</a>
+    <a href="#/minpay" data-nav="minpay"><span class="only-d">Minimum payments</span><span class="only-p">Payments</span></a>
+    <a href="#/market" data-nav="market"><span class="only-d">Terms over time</span><span class="only-p">Terms</span></a>
+    <a href="#/banks" data-nav="banks">Banks</a>
+    <a href="#/agreements" data-nav="agreements">Agreements</a>
+    <a href="#/data" data-nav="data"><span class="only-d">Data and documentation</span><span class="only-p">Data</span></a>
+  </nav>
+</header>
+<main id="app"><noscript><div class="sheet">This site needs JavaScript. The tables are in the downloads folder.</div></noscript></main>
+<footer><span>Source: CFPB Credit Card Agreements Database. Preview, not for citation.</span><span id="built"></span></footer>
+<script src="data/core.js?v=20261224"></script>
+<script src="audit.js?v=20261224"></script>
+<script src="js/pay.js?v=20261224"></script>
+<script src="js/lib.js?v=20261224"></script>
+<script src="js/card.js?v=20261224"></script>
+<script src="js/list.js?v=20261224"></script>
+<script src="js/agreement.js?v=20261224"></script>
+<script src="js/trends.js?v=20261224"></script>
+<script src="js/banks.js?v=20261224"></script>
+<script src="js/data.js?v=20261224"></script>
+<script src="js/main.js?v=20261224"></script>
+</body>
+</html>
